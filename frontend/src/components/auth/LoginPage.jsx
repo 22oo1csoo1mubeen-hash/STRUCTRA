@@ -55,21 +55,39 @@ export default function LoginPage() {
     setEmailNotConfirmed(false);
     setResendMsg('');
     setIsLoading(true);
-    const { error } = await login(email, password, rememberMe);
-    if (error) {
-      // Supabase returns this message when the email hasn't been confirmed yet.
-      if (
-        error.message?.toLowerCase().includes('email not confirmed') ||
-        error.message?.toLowerCase().includes('email_not_confirmed')
-      ) {
-        setEmailNotConfirmed(true);
-      } else {
-        setErrorMsg(error.message ?? 'Login failed. Please try again.');
+    try {
+      const { error } = await login(email, password, rememberMe);
+      if (error) {
+        // Supabase returns this message when the email hasn't been confirmed yet.
+        if (
+          error.message?.toLowerCase().includes('email not confirmed') ||
+          error.message?.toLowerCase().includes('email_not_confirmed')
+        ) {
+          setEmailNotConfirmed(true);
+        } else if (
+          error.name === 'AuthRetryableFetchError' ||
+          error.message?.toLowerCase().includes('failed to fetch') ||
+          error.message?.toLowerCase().includes('networkerror')
+        ) {
+          setErrorMsg(
+            'Cannot reach Supabase Auth. Check your internet connection and confirm VITE_SUPABASE_URL points to an active Supabase project.'
+          );
+        } else {
+          setErrorMsg(error.message ?? 'Login failed. Please try again.');
+        }
+        return;
       }
+      navigate('/app/upload');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      setErrorMsg(
+        message.toLowerCase().includes('fetch') || message.toLowerCase().includes('network')
+          ? 'Cannot reach Supabase Auth. Check your internet connection and confirm VITE_SUPABASE_URL points to an active Supabase project.'
+          : message || 'Login failed. Please try again.'
+      );
+    } finally {
       setIsLoading(false);
-      return;
     }
-    navigate('/app/upload');
   };
 
   /* ── Resend confirmation email ─────────────────────── */

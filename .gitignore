@@ -13,6 +13,7 @@ build/
 # Environment Variables and Secrets
 # ==========================
 .env
+.env.demo
 .env.*
 **/.env
 **/.env.*
