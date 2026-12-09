@@ -1,14 +1,35 @@
-# STRUCTRA — Autonomous AI Document Intelligence & Financial Analytics Platform
+<h1 align="center">STRUCTRA</h1>
 
-[![Python 3.12](https://img.shields.io/badge/Python-3.12_(64--bit)-blue.svg)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com)
-[![React 19](https://img.shields.io/badge/React-19.2+-61DAFB.svg)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-8.1+-646CFF.svg)](https://vitejs.dev)
-[![Machine Learning](https://img.shields.io/badge/ML-scikit--learn-F7931E.svg)](https://scikit-learn.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3+-38B2AC.svg)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Motion-Framer%20Motion%2012-FF0055.svg)](https://motion.dev)
+<p align="center">
+  <img src="design-assets/logo/structra-logo.png" alt="STRUCTRA logo" width="124">
+</p>
 
-> **STRUCTRA** is an enterprise-grade, privacy-first Document Intelligence Platform combining high-throughput local OCR, multimodal Large Language Model (LLM) vision pipelines, float-free Decimal mathematical reconciliation, deterministic conversational RAG, real-time notification feeds, and an autonomous **Machine Learning Expense Categorization Engine** trained on 10,479 verified financial records.
+<p align="center">
+  <strong>AI document intelligence for receipts, invoices, and expense workflows.</strong>
+  <br>
+  Upload a document, review extracted details, and turn expense records into useful insights.
+</p>
+
+<p align="center">
+  <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3.12-EA580C?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python 3.12"></a>
+  <a href="https://fastapi.tiangolo.com"><img src="https://img.shields.io/badge/FastAPI-0.115%2B-EA580C?style=for-the-badge&amp;logo=fastapi&amp;logoColor=white" alt="FastAPI"></a>
+  <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19-EA580C?style=for-the-badge&amp;logo=react&amp;logoColor=white" alt="React 19"></a>
+  <a href="https://vite.dev"><img src="https://img.shields.io/badge/Vite-8-EA580C?style=for-the-badge&amp;logo=vite&amp;logoColor=white" alt="Vite 8"></a>
+  <a href="https://scikit-learn.org"><img src="https://img.shields.io/badge/Machine_Learning-scikit--learn-EA580C?style=for-the-badge&amp;logo=scikitlearn&amp;logoColor=white" alt="scikit-learn"></a>
+  <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-4-EA580C?style=for-the-badge&amp;logo=tailwindcss&amp;logoColor=white" alt="Tailwind CSS 4"></a>
+</p>
+
+<p align="center">
+  <a href="#-executive-summary">Overview</a> ·
+  <a href="#-system-architecture--data-flow">Architecture</a> ·
+  <a href="#-key-platform-capabilities">Features</a> ·
+  <a href="#-quick-start--local-development">Quick start</a> ·
+  <a href="docs/deployment.md">Deployment</a>
+</p>
+
+---
+
+> **STRUCTRA** is a full-stack document intelligence platform that combines local OCR, optional multimodal AI extraction, deterministic financial validation, expense categorization, and user-scoped document management.
 
 ---
 
@@ -44,16 +65,19 @@
 
 ## 🌟 Executive Summary
 
-Manual data entry, reconciliation, and auditing of physical receipts, tax invoices, and utility vouchers in modern enterprise accounting are error-prone, labor-intensive, and vulnerable to duplicate claims and fraud. Conventional Optical Character Recognition (OCR) systems lack structural understanding of arbitrary visual layouts, frequently succumbing to low-contrast scans, thermal printer fading, non-standard typography, fold creases, and skew distortions.
+STRUCTRA helps reduce manual receipt and invoice processing. Its frontend and API support document upload, extraction review, analytics, and expense management.
 
-**STRUCTRA** solves these challenges by combining:
-- **Local on-device OCR** via ONNX-accelerated PaddleOCR (`rapidocr_onnxruntime`) for fast character recognition and token-level spatial grounding.
-- **Multimodal vision AI** powered by **Google Gemini 3.1 Flash-Lite** with seamless automated fallback to **Groq** (`openai/gpt-oss-120b`).
-- **Float-free Decimal mathematical validation** with `ROUND_HALF_UP` arithmetic at ₹0.01 precision, catching tax mismatches and calculation errors.
-- **Two-tier cryptographic and semantic duplicate detection** (SHA-256 byte digest + normalized vendor/date/total/item matching) strictly scoped per user.
-- **Autonomous Machine Learning Expense Categorization** operating with **< 8ms inference latency** across 7 accounting categories, benchmarked with 5-fold cross-validation on 10,479 balanced financial records.
-- **Zero-hallucination Conversational Assistant** utilizing deterministic Python aggregations over user-owned records rather than LLM numerical estimation.
-- **Enterprise-grade account governance & notifications** featuring Google OAuth / Email auth detection, active session tracking, chronological audit trails, cascade account deletion, and user-isolated activity feeds.
+### What it does
+
+- **Extracts document data:** RapidOCR runs locally in the backend; Gemini vision is the primary extraction provider, with Groq as an optional fallback.
+- **Checks financial totals:** Python `Decimal` calculations reconcile line items, taxes, discounts, and totals to a one-cent tolerance.
+- **Finds possible duplicates:** SHA-256 matching and normalized field comparisons are scoped to the signed-in user.
+- **Categorizes expenses:** A scikit-learn model predicts one of seven expense categories.
+- **Supports review and reporting:** Search documents, inspect extraction confidence, view dashboards, ask grounded questions, and export spreadsheets.
+- **Protects account data:** Supabase authentication, user-scoped API access, PostgreSQL row-level security, and private storage policies.
+
+> [!IMPORTANT]
+> Configure backend credentials, Supabase policies, and production origins before handling real documents. See the [deployment checklist](docs/deployment.md).
 
 ---
 
